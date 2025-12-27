@@ -69,13 +69,6 @@
             margin-bottom: 8px;
         }
         
-        .process-text {
-            font-weight: 400 !important;
-            color: #555 !important;
-            line-height: 1.8 !important;
-            margin-top: 10px !important;
-        }
-        
         .calculator {
             background: #efeedf;
             border-radius: 20px;
@@ -89,18 +82,6 @@
             margin-bottom: 8px;
             font-size: 24px;
             text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .envelope-icon {
-            width: 28px;
-            height: 28px;
-            stroke: #821d30;
-            stroke-width: 2;
-            fill: none;
         }
         
         .calc-subtitle {
@@ -216,6 +197,69 @@
             font-weight: 600;
         }
         
+        .testimonials {
+            background: #efeedf;
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .testimonials h2 {
+            color: #821d30;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .testimonials-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: #821d30 #efeedf;
+            padding-bottom: 20px;
+        }
+        
+        .testimonials-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .testimonials-slider::-webkit-scrollbar-track {
+            background: #d4d3c8;
+            border-radius: 10px;
+        }
+        
+        .testimonials-slider::-webkit-scrollbar-thumb {
+            background: #821d30;
+            border-radius: 10px;
+        }
+        
+        .testimonial-card {
+            min-width: 280px;
+            max-width: 350px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        
+        .testimonial-name {
+            color: #821d30;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            color: #555;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        
         .cta-section {
             background: #efeedf;
             border-radius: 20px;
@@ -262,69 +306,6 @@
             fill: none;
         }
         
-        .testimonials {
-            background: #efeedf;
-            border-radius: 20px;
-            padding: 35px 30px;
-            margin-bottom: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        
-        .testimonials h2 {
-            color: #821d30;
-            font-size: 24px;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        
-        .testimonials-slider {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: thin;
-            scrollbar-color: #821d30 #efeedf;
-            padding-bottom: 20px;
-        }
-        
-        .testimonials-slider::-webkit-scrollbar {
-            height: 8px;
-        }
-        
-        .testimonials-slider::-webkit-scrollbar-track {
-            background: #d4d3c8;
-            border-radius: 10px;
-        }
-        
-        .testimonials-slider::-webkit-scrollbar-thumb {
-            background: #821d30;
-            border-radius: 10px;
-        }
-        
-        .testimonial-card {
-            min-width: 300px;
-            max-width: 400px;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            scroll-snap-align: start;
-            flex-shrink: 0;
-        }
-        
-        .testimonial-name {
-            color: #821d30;
-            font-weight: 600;
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-        
-        .testimonial-text {
-            color: #555;
-            line-height: 1.7;
-            font-size: 15px;
-        }
-        
         @media (max-width: 768px) {
             .header {
                 padding: 30px 25px;
@@ -359,71 +340,30 @@
                 <div class="package-column">
                     <p>Balíček obsahuje:</p>
                     <ul>
-                        <li>Profesionálně připravený newsletter</li>
-                        <li>Recyklace vašeho obsahu nebo vytvoření nového</li>
-                        <li>Kompletní textové zpracování a formátování</li>
-                        <li>Nastavení v emailingovém nástroji včetně rozesílky</li>
+                        <li>2 konzultace měsíčně</li>
+                        <li>Profesionálně připravené newslettery vč. nastavení rozesílky</li>
                         <li>Vedení databáze rozeslaných newsletterů</li>
-                        <li>Úvodní strategický call (45–60 minut)</li>
-                        <li>Závěrečný hodnotící call (30 minut)</li>
-                        <li>Vyhodnocení statistik a doporučení</li>
-                        <li>Komunikace na WhatsApp</li>
-                        <li>ChatGPT asistentka na míru</li>
+                        <li>Měsíční zpracování statistik newsletterů</li>
+                        <li>Následná doporučení na základě statistik</li>
                     </ul>
                 </div>
                 
                 <div class="package-column">
                     <p>Jak spolupráce probíhá:</p>
                     <ul>
-                        <li>Úvodní strategický call - nastavíme témata a styl</li>
-                        <li>Připravím newsletter podle plánu</li>
-                        <li>Zasílám ke schválení 2 dny před rozesílkou</li>
-                        <li>Závěrečné vyhodnocení a doporučení</li>
+                        <li>Úvodní strategický call na začátku měsíce</li>
+                        <li>Připravím newslettery podle plánu</li>
+                        <li>Zaeviduji odeslané newslettery do evidence</li>
+                        <li>Připravím návrhy na základě statistik newsletterů</li>
+                        <li>Na konci měsíce vyhodnocovací call</li>
                     </ul>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Testimonials Section -->
-        <div class="testimonials">
-            <h2>Co říkají klientky</h2>
-            <div class="testimonials-slider">
-                <div class="testimonial-card">
-                    <div class="testimonial-name">Katka Halenka</div>
-                    <div class="testimonial-text">S Lucií spolupracuji už několik měsíců a stala se klíčovou součástí našeho týmu. Je rychlá, pečlivá, zodpovědná a vždy skvěle dokáže vystihnout tón klienta a správný obsah sdělení. Doporučuji spolupráci při tvorbě emailingu nebo obsahu na LinkedIn.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-name">Marie Horáková</div>
-                    <div class="testimonial-text">Lucka mi velmi pomohla systematizovat tvorbu newsletterů. Z mých podkladů vytvořila systematickou tabulku, na základě které se mi lépe daří tvořit obsahový plán, jak newsletter recyklovat na sítě. Kromě toho se nebála ani technikálií a pomáhala mi se samotnou rozesílkou newsletterů a jejich zveřejněním na webu. Při nastavování spolupráce byly velmi užitečné její podrobné otázky a také důslednost v termínech a plánování.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-name">Karolína Osička</div>
-                    <div class="testimonial-text">Lucie je úžasná parťačka. Skvěle se orientuje v e-mailingových nástrojích a její automatizace jsou vyšperkované do posledního detailu. Má cit na psaní prodejních i obsahových newsletterů. A hlavně má ten dar, kdy víte, že se její podporou vše bude skvěle připravené a dotažené. Pokud hledáte parťačku na e-mailing, automatizace nebo třeba recyklaci obsahu - Lucka je ta pravá.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-name">Aneta Prokopcová</div>
-                    <div class="testimonial-text">S Luckou za sebou máme několik měsíců spolupráce a celou dobu mi byla pravou rukou. Vzala si pod křídla správu newsletterů a posunula tím mé podnikání o krok dál. Ale nejen to, pomohla mi i s kampaněmi a propojením celkové komunikace, aby vše ladilo. Lucka je velmi spolehlivá, kreativní, dokáže se skvěle necítit a dokáže pomoci téměř s čímkoliv. Vřele doporučuji všem, kteří potřebují práci delegovat na zodpovědnou osobu, na kterou je opravdu spoleh.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-name">Vendula Hrabinová</div>
-                    <div class="testimonial-text">S Luckou spolupracuji již několik měsíců a se spoluprací jsem velmi spokojená. Za tu dobu jsme společně řešily několik příjemných, ale také méně příjemných záležitostí, ke kterým se Lucka vždy uměla proaktivně postavit! Práce Lucky je svědomitá, systematická a všechno je vždy na čas odevzdáno a splněno. Delegování určitých činností na ni bylo jedno z nejlepších rozhodnutí! :)</div>
                 </div>
             </div>
         </div>
         
         <!-- Calculator Section -->
         <div class="calculator">
-            <h2>
-                <svg class="envelope-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="M2 7l10 7 10-7"/>
-                </svg>
-                Vypočítejte si cenu balíčku
-            </h2>
+            <h2>Vypočítejte si cenu balíčku</h2>
             <p class="calc-subtitle">Nastavte si balíček přesně podle vašich potřeb</p>
             
             <div class="period-toggle">
@@ -435,32 +375,74 @@
             </div>
             
             <div class="input-group">
-                <label for="newsletters">Počet newsletterů měsíčně:</label>
+                <label for="newsletters">Celkový počet newsletterů:</label>
                 <input type="number" id="newsletters" min="0" value="0" />
             </div>
             
             <div class="input-group">
-                <label for="sales-emails">Počet prodejních mailů:</label>
+                <label for="sales-emails">Celkový počet prodejních e-mailů:</label>
                 <input type="number" id="sales-emails" min="0" value="0" />
+            </div>
+            
+            <div class="input-group">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                    <input type="checkbox" id="chatgpt-assistant" style="width: auto; margin-right: 10px; cursor: pointer;" />
+                    <span>ChatGPT asistentka na míru na 6 měsíců (2 390 Kč)</span>
+                </label>
             </div>
             
             <div class="price-breakdown">
                 <h3>Rozpis ceny</h3>
                 <div class="price-item">
-                    <span>Základní balíček</span>
-                    <span class="price-value">3 000 Kč</span>
+                    <span id="base-label">Základní balíček (1 měsíc)</span>
+                    <span class="price-value">2 390 Kč</span>
                 </div>
                 <div class="price-item">
-                    <span id="nl-label">Newslettery (0 × 1 000 Kč)</span>
+                    <span id="nl-label">Newslettery (0 × 990 Kč)</span>
                     <span class="price-value" id="nl-price">0 Kč</span>
                 </div>
                 <div class="price-item">
-                    <span id="sm-label">Prodejní maily (0 × 1 500 Kč)</span>
+                    <span id="sm-label">Prodejní e-maily (0 × 1 290 Kč)</span>
                     <span class="price-value" id="sm-price">0 Kč</span>
+                </div>
+                <div class="price-item">
+                    <span id="chatgpt-label">ChatGPT asistentka na míru na 6 měsíců</span>
+                    <span class="price-value" id="chatgpt-price">0 Kč</span>
                 </div>
                 <div class="price-item total">
                     <span>Celková cena</span>
-                    <span class="price-value" id="total-price">3 000 Kč</span>
+                    <span class="price-value" id="total-price">2 990 Kč</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Testimonials Section -->
+        <div class="testimonials">
+            <h2>Co říkají klientky</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-name">Karolína Osička</div>
+                    <div class="testimonial-text">Lucie je úžasná parťačka. Skvěle se orientuje v e-mailingových nástrojích a její automatizace jsou vyšperkované do posledního detailu. Má cit na psaní prodejních i obsahových newsletterů. A hlavně má ten dar, kdy víte, že se její podporou vše bude skvěle připravené a dotažené. Pokud hledáte parťačku na e-mailing, automatizace nebo třeba recyklaci obsahu - Lucka je ta pravá.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-name">Katka Halenka</div>
+                    <div class="testimonial-text">S Lucií spolupracuji už několik měsíců a stala se klíčovou součástí našeho týmu. Je rychlá, pečlivá, zodpovědná a vždy skvěle dokáže vystihnout tón klienta a správný obsah sdělení. Doporučuji spolupráci při tvorbě emailingu nebo obsahu na LinkedIn.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-name">Marie Horáková</div>
+                    <div class="testimonial-text">Lucka mi velmi pomohla systematizovat tvorbu newsletterů. Z mých podkladů vytvořila systematickou tabulku, na základě které se mi lépe daří tvořit obsahový plán, jak newsletter recyklovat na sítě. Kromě toho se nebála ani technikálií a pomáhala mi se samotnou rozesílkou newsletterů a jejich zveřejněním na webu. Při nastavování spolupráce byly velmi užitečné její podrobné otázky a také důslednost v termínech a plánování.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-name">Aneta Prokopcová</div>
+                    <div class="testimonial-text">S Luckou za sebou máme několik měsíců spolupráce a celou dobu mi byla pravou rukou. Vzala si pod křídla správu newsletterů a posunula tím mé podnikání o krok dál. Ale nejen to, pomohla mi i s kampaněmi a propojením celkové komunikace, aby vše ladilo. Lucka je velmi spolehlivá, kreativní, dokáže se skvěle necítit a dokáže pomoci téměř s čímkoliv. Vřele doporučuji všem, kteří potřebují práci delegovat na zodpovědnou osobu, na kterou je opravdu spoleh.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-name">Vendula Hrabinová</div>
+                    <div class="testimonial-text">S Luckou spolupracuji již několik měsíců a se spoluprací jsem velmi spokojená. Za tu dobu jsme společně řešily několik příjemných, ale také méně příjemných záležitostí, ke kterým se Lucka vždy uměla proaktivně postavit! Práce Lucky je svědomitá, systematická a všechno je vždy na čas odevzdáno a splněno. Delegování určitých činností na ni bylo jedno z nejlepších rozhodnutí! :)</div>
                 </div>
             </div>
         </div>
@@ -485,17 +467,22 @@
     <script>
         const nlInput = document.getElementById('newsletters');
         const smInput = document.getElementById('sales-emails');
+        const chatGPTCheckbox = document.getElementById('chatgpt-assistant');
         const nlLabel = document.getElementById('nl-label');
         const nlPrice = document.getElementById('nl-price');
         const smLabel = document.getElementById('sm-label');
         const smPrice = document.getElementById('sm-price');
+        const chatGPTLabel = document.getElementById('chatgpt-label');
+        const chatGPTPrice = document.getElementById('chatgpt-price');
+        const baseLabel = document.getElementById('base-label');
         const totalPrice = document.getElementById('total-price');
         const monthlyBtn = document.getElementById('monthly-btn');
         const quarterlyBtn = document.getElementById('quarterly-btn');
         
-        const BASE_PRICE = 3000;
-        const NL_PRICE = 1000;
-        const SM_PRICE = 1500;
+        const BASE_PRICE = 2390;
+        const NL_PRICE = 990;
+        const SM_PRICE = 1290;
+        const CHATGPT_PRICE = 2390;
         const QUARTERLY_DISCOUNT = 0.10;
         
         let isQuarterly = false;
@@ -507,25 +494,38 @@
         function calculate() {
             const nlCount = parseInt(nlInput.value) || 0;
             const smCount = parseInt(smInput.value) || 0;
+            const chatGPT = chatGPTCheckbox.checked;
             
             const nlTotal = nlCount * NL_PRICE;
             const smTotal = smCount * SM_PRICE;
-            const monthlyTotal = BASE_PRICE + nlTotal + smTotal;
+            const chatGPTTotal = chatGPT ? CHATGPT_PRICE : 0;
             
             let total;
+            let baseLabelText;
             
             if (isQuarterly) {
-                // Quarterly: (monthly × 3) with 10% discount
-                total = (monthlyTotal * 3) * (1 - QUARTERLY_DISCOUNT);
+                // Quarterly: discount on base + newsletters + sales emails, multiply by 3
+                const monthlyBase = BASE_PRICE + nlTotal + smTotal;
+                const discountedBase = monthlyBase * (1 - QUARTERLY_DISCOUNT) * 3;
+                // ChatGPT - one-time, no discount
+                total = discountedBase + chatGPTTotal;
+                baseLabelText = 'Základní balíček (3 měsíce)';
             } else {
-                total = monthlyTotal;
+                total = BASE_PRICE + nlTotal + smTotal + chatGPTTotal;
+                baseLabelText = 'Základní balíček (1 měsíc)';
             }
             
-            nlLabel.textContent = `Newslettery (${nlCount} × 1 000 Kč)`;
+            // Update base label
+            baseLabel.textContent = baseLabelText;
+            
+            nlLabel.textContent = `Newslettery (${nlCount} × ${NL_PRICE.toLocaleString('cs-CZ')} Kč)`;
             nlPrice.textContent = formatPrice(nlTotal);
             
-            smLabel.textContent = `Prodejní maily (${smCount} × 1 500 Kč)`;
+            smLabel.textContent = `Prodejní e-maily (${smCount} × ${SM_PRICE.toLocaleString('cs-CZ')} Kč)`;
             smPrice.textContent = formatPrice(smTotal);
+            
+            chatGPTLabel.textContent = 'ChatGPT asistentka na míru na 6 měsíců';
+            chatGPTPrice.textContent = formatPrice(chatGPTTotal);
             
             totalPrice.textContent = formatPrice(Math.round(total));
         }
@@ -546,6 +546,7 @@
         
         nlInput.addEventListener('input', calculate);
         smInput.addEventListener('input', calculate);
+        chatGPTCheckbox.addEventListener('change', calculate);
         
         calculate();
     </script>
