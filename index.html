@@ -384,18 +384,11 @@
                 <input type="number" id="sales-emails" min="0" value="0" />
             </div>
             
-            <div class="input-group">
-                <label style="display: flex; align-items: center; cursor: pointer;">
-                    <input type="checkbox" id="chatgpt-assistant" style="width: auto; margin-right: 10px; cursor: pointer;" />
-                    <span>ChatGPT asistentka na míru na 6 měsíců (2 390 Kč)</span>
-                </label>
-            </div>
-            
             <div class="price-breakdown">
                 <h3>Rozpis ceny</h3>
                 <div class="price-item">
                     <span id="base-label">Základní balíček (1 měsíc)</span>
-                    <span class="price-value">2 390 Kč</span>
+                    <span class="price-value">2 490 Kč</span>
                 </div>
                 <div class="price-item">
                     <span id="nl-label">Newslettery (0 × 990 Kč)</span>
@@ -404,10 +397,6 @@
                 <div class="price-item">
                     <span id="sm-label">Prodejní e-maily (0 × 1 290 Kč)</span>
                     <span class="price-value" id="sm-price">0 Kč</span>
-                </div>
-                <div class="price-item">
-                    <span id="chatgpt-label">ChatGPT asistentka na míru na 6 měsíců</span>
-                    <span class="price-value" id="chatgpt-price">0 Kč</span>
                 </div>
                 <div class="price-item total">
                     <span>Celková cena</span>
@@ -467,22 +456,18 @@
     <script>
         const nlInput = document.getElementById('newsletters');
         const smInput = document.getElementById('sales-emails');
-        const chatGPTCheckbox = document.getElementById('chatgpt-assistant');
         const nlLabel = document.getElementById('nl-label');
         const nlPrice = document.getElementById('nl-price');
         const smLabel = document.getElementById('sm-label');
         const smPrice = document.getElementById('sm-price');
-        const chatGPTLabel = document.getElementById('chatgpt-label');
-        const chatGPTPrice = document.getElementById('chatgpt-price');
         const baseLabel = document.getElementById('base-label');
         const totalPrice = document.getElementById('total-price');
         const monthlyBtn = document.getElementById('monthly-btn');
         const quarterlyBtn = document.getElementById('quarterly-btn');
         
-        const BASE_PRICE = 2390;
+        const BASE_PRICE = 2490;
         const NL_PRICE = 990;
         const SM_PRICE = 1290;
-        const CHATGPT_PRICE = 2390;
         const QUARTERLY_DISCOUNT = 0.10;
         
         let isQuarterly = false;
@@ -494,11 +479,9 @@
         function calculate() {
             const nlCount = parseInt(nlInput.value) || 0;
             const smCount = parseInt(smInput.value) || 0;
-            const chatGPT = chatGPTCheckbox.checked;
             
             const nlTotal = nlCount * NL_PRICE;
             const smTotal = smCount * SM_PRICE;
-            const chatGPTTotal = chatGPT ? CHATGPT_PRICE : 0;
             
             let total;
             let baseLabelText;
@@ -507,11 +490,10 @@
                 // Quarterly: discount on base + newsletters + sales emails, multiply by 3
                 const monthlyBase = BASE_PRICE + nlTotal + smTotal;
                 const discountedBase = monthlyBase * (1 - QUARTERLY_DISCOUNT) * 3;
-                // ChatGPT - one-time, no discount
-                total = discountedBase + chatGPTTotal;
+                total = discountedBase;
                 baseLabelText = 'Základní balíček (3 měsíce)';
             } else {
-                total = BASE_PRICE + nlTotal + smTotal + chatGPTTotal;
+                total = BASE_PRICE + nlTotal + smTotal;
                 baseLabelText = 'Základní balíček (1 měsíc)';
             }
             
@@ -523,9 +505,6 @@
             
             smLabel.textContent = `Prodejní e-maily (${smCount} × ${SM_PRICE.toLocaleString('cs-CZ')} Kč)`;
             smPrice.textContent = formatPrice(smTotal);
-            
-            chatGPTLabel.textContent = 'ChatGPT asistentka na míru na 6 měsíců';
-            chatGPTPrice.textContent = formatPrice(chatGPTTotal);
             
             totalPrice.textContent = formatPrice(Math.round(total));
         }
@@ -546,7 +525,6 @@
         
         nlInput.addEventListener('input', calculate);
         smInput.addEventListener('input', calculate);
-        chatGPTCheckbox.addEventListener('change', calculate);
         
         calculate();
     </script>
