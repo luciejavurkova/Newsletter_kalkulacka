@@ -379,24 +379,15 @@
                 <input type="number" id="newsletters" min="0" value="0" />
             </div>
             
-            <div class="input-group">
-                <label for="sales-emails">Celkový počet prodejních e-mailů:</label>
-                <input type="number" id="sales-emails" min="0" value="0" />
-            </div>
-            
             <div class="price-breakdown">
                 <h3>Rozpis ceny</h3>
                 <div class="price-item">
                     <span id="base-label">Základní balíček (1 měsíc)</span>
-                    <span class="price-value">2 490 Kč</span>
+                    <span class="price-value">2 800 Kč</span>
                 </div>
                 <div class="price-item">
-                    <span id="nl-label">Newslettery (0 × 990 Kč)</span>
+                    <span id="nl-label">Newslettery (0 × 650 Kč)</span>
                     <span class="price-value" id="nl-price">0 Kč</span>
-                </div>
-                <div class="price-item">
-                    <span id="sm-label">Prodejní e-maily (0 × 1 290 Kč)</span>
-                    <span class="price-value" id="sm-price">0 Kč</span>
                 </div>
                 <div class="price-item total">
                     <span>Celková cena</span>
@@ -455,19 +446,15 @@
     
     <script>
         const nlInput = document.getElementById('newsletters');
-        const smInput = document.getElementById('sales-emails');
         const nlLabel = document.getElementById('nl-label');
         const nlPrice = document.getElementById('nl-price');
-        const smLabel = document.getElementById('sm-label');
-        const smPrice = document.getElementById('sm-price');
         const baseLabel = document.getElementById('base-label');
         const totalPrice = document.getElementById('total-price');
         const monthlyBtn = document.getElementById('monthly-btn');
         const quarterlyBtn = document.getElementById('quarterly-btn');
         
-        const BASE_PRICE = 2490;
-        const NL_PRICE = 990;
-        const SM_PRICE = 1290;
+        const BASE_PRICE = 2800;
+        const NL_PRICE = 650;
         const QUARTERLY_DISCOUNT = 0.10;
         
         let isQuarterly = false;
@@ -478,22 +465,20 @@
         
         function calculate() {
             const nlCount = parseInt(nlInput.value) || 0;
-            const smCount = parseInt(smInput.value) || 0;
             
             const nlTotal = nlCount * NL_PRICE;
-            const smTotal = smCount * SM_PRICE;
             
             let total;
             let baseLabelText;
             
             if (isQuarterly) {
-                // Quarterly: discount on base + newsletters + sales emails, multiply by 3
-                const monthlyBase = BASE_PRICE + nlTotal + smTotal;
-                const discountedBase = monthlyBase * (1 - QUARTERLY_DISCOUNT) * 3;
-                total = discountedBase;
+                // Quarterly: (base × 3) + newsletters total, then 10% discount
+                const baseFor3Months = BASE_PRICE * 3;
+                const totalBefore = baseFor3Months + nlTotal;
+                total = totalBefore * (1 - QUARTERLY_DISCOUNT);
                 baseLabelText = 'Základní balíček (3 měsíce)';
             } else {
-                total = BASE_PRICE + nlTotal + smTotal;
+                total = BASE_PRICE + nlTotal;
                 baseLabelText = 'Základní balíček (1 měsíc)';
             }
             
@@ -502,9 +487,6 @@
             
             nlLabel.textContent = `Newslettery (${nlCount} × ${NL_PRICE.toLocaleString('cs-CZ')} Kč)`;
             nlPrice.textContent = formatPrice(nlTotal);
-            
-            smLabel.textContent = `Prodejní e-maily (${smCount} × ${SM_PRICE.toLocaleString('cs-CZ')} Kč)`;
-            smPrice.textContent = formatPrice(smTotal);
             
             totalPrice.textContent = formatPrice(Math.round(total));
         }
@@ -524,7 +506,6 @@
         });
         
         nlInput.addEventListener('input', calculate);
-        smInput.addEventListener('input', calculate);
         
         calculate();
     </script>
